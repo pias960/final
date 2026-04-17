@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="text-center py-5">
+    <div class="card p-5 d-inline-block border-danger">
+        <h1 class="text-danger mb-4">Oops!</h1>
+        <p class="lead">{{ message }}</p>
+        <hr>
+        <p class="text-muted">If you are at the restaurant, please scan the QR code on your table again.</p>
+    </div>
+</div>
+{% endblock %}

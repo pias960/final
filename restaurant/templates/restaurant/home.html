@@ -1,0 +1,60 @@
+{% extends 'restaurant/base.html' %}
+
+{% block title %}Home - Delicious Restaurant{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to Delicious</h1>
+            <p class="hero-subtitle">Experience the finest culinary delights</p>
+            <a href="{% url 'restaurant:menu' %}" class="btn btn-primary btn-lg">Order Now</a>
+        </div>
+    </section>
+
+    <!-- Featured Foods Section -->
+    <section class="featured-section">
+        <div class="container">
+            <h2 class="section-title">Featured Dishes</h2>
+            <p class="section-subtitle">Try our most popular items</p>
+            
+            {% if featured_foods %}
+                <div class="food-grid">
+                    {% for food in featured_foods %}
+                        <div class="food-card">
+                            <div class="food-image-wrapper">
+                                {% if food.image %}
+                                    <img src="{{ food.image.url }}" alt="{{ food.name }}" class="food-image">
+                                {% else %}
+                                    <div class="food-image-placeholder">🍽️</div>
+                                {% endif %}
+                                <div class="food-overlay">
+                                    <a href="{% url 'restaurant:food_detail' food.id %}" class="btn btn-secondary">Order Now</a>
+                                </div>
+                            </div>
+                            <div class="food-info">
+                                <h3 class="food-name">{{ food.name }}</h3>
+                                <p class="food-description">{{ food.description|truncatewords:10 }}</p>
+                                <div class="food-footer">
+                                    <span class="food-price">${{ food.price }}</span>
+                                    <a href="{% url 'restaurant:food_detail' food.id %}" class="food-link">Details →</a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="no-items">No featured dishes available at the moment.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Order?</h2>
+            <p>Browse our full menu and place your order today</p>
+            <a href="{% url 'restaurant:menu' %}" class="btn btn-primary btn-lg">View Full Menu</a>
+        </div>
+    </section>
+{% endblock %}

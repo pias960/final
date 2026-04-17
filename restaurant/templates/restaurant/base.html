@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Delicious Restaurant{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <a href="{% url 'restaurant:home' %}">
+                    <span class="brand-icon">🍽️</span>
+                    <span class="brand-name">Delicious</span>
+                </a>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="{% url 'restaurant:home' %}">Home</a></li>
+                <li><a href="{% url 'restaurant:menu' %}">Menu</a></li>
+                <li><a href="{% url 'restaurant:about' %}">About</a></li>
+                <li><a href="{% url 'restaurant:contact' %}">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Experience authentic flavors and exceptional service at Delicious Restaurant.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{% url 'restaurant:menu' %}">Menu</a></li>
+                    <li><a href="{% url 'restaurant:about' %}">About Us</a></li>
+                    <li><a href="{% url 'restaurant:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>📍 123 Food Street, City, Country</p>
+                <p>📞 +1 (555) 123-4567</p>
+                <p>📧 info@delicious.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Delicious Restaurant. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

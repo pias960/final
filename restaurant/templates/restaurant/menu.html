@@ -1,0 +1,47 @@
+{% extends 'restaurant/base.html' %}
+
+{% block title %}Menu - Delicious Restaurant{% endblock %}
+
+{% block content %}
+    <div class="menu-header">
+        <div class="container">
+            <h1>Our Menu</h1>
+            <p>Discover our delicious selection of dishes</p>
+        </div>
+    </div>
+
+    <section class="menu-section">
+        <div class="container">
+            {% if foods %}
+                <div class="food-grid">
+                    {% for food in foods %}
+                        <div class="food-card">
+                            <div class="food-image-wrapper">
+                                {% if food.image %}
+                                    <img src="{{ food.image.url }}" alt="{{ food.name }}" class="food-image">
+                                {% else %}
+                                    <div class="food-image-placeholder">🍽️</div>
+                                {% endif %}
+                                <div class="food-overlay">
+                                    <a href="{% url 'restaurant:food_detail' food.id %}" class="btn btn-secondary">Order Now</a>
+                                </div>
+                            </div>
+                            <div class="food-info">
+                                <h3 class="food-name">{{ food.name }}</h3>
+                                <p class="food-description">{{ food.description }}</p>
+                                <div class="food-footer">
+                                    <span class="food-price">${{ food.price }}</span>
+                                    <a href="{% url 'restaurant:food_detail' food.id %}" class="food-link">Order →</a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="no-items-container">
+                    <p class="no-items">No items available at the moment.</p>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

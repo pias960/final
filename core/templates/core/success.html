@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="text-center py-5">
+    <div class="card p-5 d-inline-block">
+        <h1 class="text-success mb-4">Order Placed Successfully!</h1>
+        <p class="lead">Thank you, <strong>{{ order.customer_name|default:"Customer" }}</strong>!</p>
+        <p>Your order <strong>#{{ order.id }}</strong> for <strong>Table {{ order.table.table_number }}</strong> is being prepared.</p>
+        <p class="fw-bold">Total Amount: ${{ order.total_price }}</p>
+        <hr>
+        <p class="text-muted">Please wait while we serve your food.</p>
+    </div>
+</div>
+{% endblock %}
